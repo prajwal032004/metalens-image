@@ -1,0 +1,19 @@
+{
+  "name": "metalens",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MetaLens – private, in-browser image metadata extractor, editor and forensic analyzer (static Next.js site).",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "npx serve@latest out",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "gsap": "^3.13.0",
+    "next": "^15.5.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  }
+}
