@@ -6,6 +6,7 @@ import { useGSAP } from '@gsap/react';
 import Icon from './Icon';
 import Logo from './Logo';
 import SiteNav from './SiteNav';
+import VideoPlayer from './VideoPlayer';
 import { APPS } from '@/lib/apps';
 import { FAQ } from '@/lib/faq';
 
@@ -90,9 +91,9 @@ export default function Hero({ onFiles, busy, theme, setTheme, openCount, onResu
     const mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       gsap.timeline({ defaults: { ease: 'power3.out' } })
-        .from('.scene', { scale: 1.06, duration: 1.6 })
+        .from('.scene', { opacity: 0, duration: 0.9 })
         .from('.hero-copy > *', { opacity: 0, y: 18, duration: 0.6, stagger: 0.08 }, 0.1)
-        .from('.readout li', { opacity: 0, x: 14, duration: 0.4, stagger: 0.07 }, 0.5);
+        .from('.readout li', { opacity: 0, y: 10, duration: 0.4, stagger: 0.07 }, 0.5);
     });
     return () => mm.revert();
   }, { scope: root });
@@ -102,7 +103,7 @@ export default function Hero({ onFiles, busy, theme, setTheme, openCount, onResu
       <SiteNav theme={theme} setTheme={setTheme} openCount={openCount} onResume={onResume} onOpen={browse} busy={busy} />
       <main>
         <section className="hero">
-          <img className="scene" src="/scene.svg" alt="" />
+          <img className="scene" src="/scene-wide.svg" alt="" />
           <div className="hero-in wrap">
             <div className="hero-copy">
               <h1>See what your photos give away</h1>
@@ -123,10 +124,18 @@ export default function Hero({ onFiles, busy, theme, setTheme, openCount, onResu
               <ul>
                 {SAMPLE.map(([icon, k, v]) => <li key={k}><Icon name={icon} size={17} /><span>{k}</span><b>{v}</b></li>)}
               </ul>
-              <button type="button" className="btn btn-wide" onClick={openSample} disabled={busy || loadingSample}>{loadingSample ? 'Opening…' : 'Open this sample'}</button>
+              <button type="button" className="btn" onClick={openSample} disabled={busy || loadingSample}>{loadingSample ? 'Opening…' : 'Open this sample'}</button>
             </aside>
           </div>
           <input ref={input} type="file" accept={ACCEPT} multiple hidden onChange={(e) => { onFiles(e.target.files); e.target.value = ''; }} />
+        </section>
+
+        <section className="band wrap video" id="video">
+          <div className="video-head">
+            <h2>Watch MetaLens at work</h2>
+            <p>One minute, from a photo full of hidden data to a clean copy you can share.</p>
+          </div>
+          <VideoPlayer />
         </section>
 
         <section className="band wrap" id="reads">

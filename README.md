@@ -81,7 +81,7 @@ Other formats such as HEIC, TIFF and RAW are read-only.
 ```
 app/            Next.js App Router (layout, page, global styles)
 components/     UI (App state, SiteNav, Hero, Workspace, Section, Blocks, Dialogs, Toasts)
-public/         Hero scene, sample photo, and the favicons of the linked sites
+public/         Hero scene, sample photo, promo video (video/), and the favicons of the linked sites
 lib/            Pure JS parsers and writers. These have no dependencies, so you can reuse them anywhere.
   analyze.js      orchestrator → report
   tiff.js         EXIF/TIFF reader + writer

@@ -6,7 +6,7 @@ import Logo from './Logo';
 import ThemeToggle from './ThemeToggle';
 import AppsMenu, { AppLinks, useDismiss } from './AppsMenu';
 
-const LINKS = [['#reads', 'What it reads'], ['#formats', 'Formats'], ['#faq', 'FAQ']];
+const LINKS = [['#video', 'Video'], ['#reads', 'What it reads'], ['#formats', 'Formats'], ['#faq', 'FAQ']];
 
 export default function SiteNav({ theme, setTheme, openCount, onResume, onOpen, busy }) {
   const [menu, setMenu] = useState(false);
